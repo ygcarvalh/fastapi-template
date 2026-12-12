@@ -32,6 +32,8 @@ def test_the_inventory_actually_discovers_the_routes() -> None:
 
     assert len(operations) >= MINIMUM_DISCOVERED_OPERATIONS
     assert ("get", "/api/v1/items") in operations
+    assert ("get", "/api/v1/notes") in operations
+    assert ("post", "/api/v1/notes") in operations
     assert ("get", "/api/v1/users/me") in operations
     assert ("patch", "/api/v1/users/me") in operations
     assert ("post", "/api/v1/auth/password") in operations

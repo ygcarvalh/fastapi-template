@@ -26,6 +26,7 @@ from app.models.user import User
 from app.repositories.attachment_repo import AttachmentRepository
 from app.repositories.audit_log_repo import AuditLogRepository
 from app.repositories.item_repo import ItemRepository
+from app.repositories.note_repo import NoteRepository
 from app.repositories.preferences_repo import PreferencesRepository
 from app.repositories.refresh_token_repo import RefreshTokenRepository
 from app.repositories.request_log_repo import RequestLogRepository
@@ -38,6 +39,7 @@ from app.services.audit_log_service import AuditLogService
 from app.services.auth_service import AuthService
 from app.services.email_verification_service import EmailVerificationService
 from app.services.item_service import ItemService
+from app.services.note_service import NoteService
 from app.services.password_reset_service import PasswordResetService
 from app.services.preferences_service import PreferencesService
 from app.services.request_log_service import RequestLogService
@@ -168,6 +170,13 @@ def get_item_service(session: SessionDep) -> ItemService:
 
 
 ItemServiceDep = Annotated[ItemService, Depends(get_item_service)]
+
+
+def get_note_service(session: SessionDep) -> NoteService:
+    return NoteService(NoteRepository(session))
+
+
+NoteServiceDep = Annotated[NoteService, Depends(get_note_service)]
 
 
 def build_request_log_service(session: AsyncSession) -> RequestLogService:

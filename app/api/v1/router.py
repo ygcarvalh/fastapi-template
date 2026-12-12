@@ -6,6 +6,7 @@ from app.api.v1.routes import (
     auth,
     features,
     items,
+    notes,
     requests,
     roles,
     users,
@@ -22,6 +23,7 @@ api_router.include_router(users.private_router)
 api_router.include_router(roles.private_router)
 api_router.include_router(roles.permissions_router)
 api_router.include_router(items.private_router)
+api_router.include_router(notes.private_router)
 api_router.include_router(attachments.item_attachments_router)
 api_router.include_router(attachments.attachments_router)
 api_router.include_router(requests.private_router)

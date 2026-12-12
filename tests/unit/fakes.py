@@ -7,6 +7,7 @@ from app.core.constants import DELETE_BATCH_SIZE
 from app.models.audit_log import AuditLog
 from app.models.idempotency_key import IdempotencyKey
 from app.models.item import Item
+from app.models.note import Note
 from app.models.refresh_token import RefreshToken
 from app.models.request_log import RequestLog
 from app.models.role import Permission, Role, RolePermission, Scope
@@ -519,3 +520,20 @@ class FakeAccountMailer:
         self, user: User, token: str, expires_at: datetime
     ) -> None:
         self.resets.append((user, token, expires_at))
+
+
+class FakeNoteRepository:
+    def __init__(self, notes: Sequence[Note] = ()) -> None:
+        self._notes: list[Note] = list(notes)
+
+    async def list_for_owner(self, owner_id: int) -> Sequence[Note]:
+        owned = [note for note in self._notes if note.owner_id == owner_id]
+        return list(reversed(owned))
+
+    async def create_within_limit(self, note: Note, limit: int) -> Note | None:
+        owned = sum(1 for existing in self._notes if existing.owner_id == note.owner_id)
+        if owned >= limit:
+            return None
+        note.id = len(self._notes) + 1
+        self._notes.append(note)
+        return note

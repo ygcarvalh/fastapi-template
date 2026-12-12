@@ -2,6 +2,7 @@ from app.models.attachment import Attachment
 from app.models.audit_log import AuditLog
 from app.models.idempotency_key import IdempotencyKey
 from app.models.item import Item
+from app.models.note import Note
 from app.models.refresh_token import RefreshToken
 from app.models.request_log import RequestLog
 from app.models.role import Permission, Role, RolePermission
@@ -14,6 +15,7 @@ __all__ = [
     "AuditLog",
     "IdempotencyKey",
     "Item",
+    "Note",
     "Permission",
     "RefreshToken",
     "RequestLog",

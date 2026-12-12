@@ -7,6 +7,7 @@ from app.models.attachment import Attachment
 from app.models.audit_log import AuditLog
 from app.models.idempotency_key import IdempotencyKey
 from app.models.item import Item
+from app.models.note import Note
 from app.models.refresh_token import RefreshToken
 from app.models.request_log import RequestLog
 from app.models.role import Permission, Role
@@ -75,6 +76,12 @@ class ItemRepositoryProtocol(Protocol):
     async def soft_delete(self, item: Item) -> None: ...
 
     async def soft_delete_for_owner(self, owner_id: int) -> None: ...
+
+
+class NoteRepositoryProtocol(Protocol):
+    async def list_for_owner(self, owner_id: int) -> Sequence[Note]: ...
+
+    async def create_within_limit(self, note: Note, limit: int) -> Note | None: ...
 
 
 class IdempotencyRepositoryProtocol(Protocol):
