@@ -32,6 +32,8 @@ An example `Item` resource (owned by a `User`, JWT-protected) demonstrates the f
 
 Collection endpoints are paginated. `GET /api/v1/items` accepts `limit` (1 to 100, default 20) and `offset`, and returns a `Page` envelope — `items`, `total`, `limit`, `offset` — from `app/schemas/pagination.py`. Reuse `PageParams` and `Page[T]` for new collections rather than returning a bare list, so no endpoint is an unbounded query, and build the envelope with `Page.of(rows, mapper, total=total, params=page)` rather than assigning each field by hand. A collection too large to count, one that grows without bound, reaches instead for `CursorQuery` and `CursorPage.of(...)`; see the request log below.
 
+`GET /api/v1/notes` is the one collection that returns a bare list, because it cannot grow: `POST /api/v1/notes` refuses the 51st note of an account with a 409 and `note.limitReached`, so a page envelope would add a count nobody needs. The limit is checked under a lock on the owner's row (`NoteRepository.create_within_limit`), which is what keeps two simultaneous requests from both passing it. A bounded collection can do the same; an unbounded one still takes a `Page`.
+
 ## Public and private routes
 
 Routes are private by default. Each routes module names its routers after their policy, and `app/api/v1/router.py` includes them in one place, so you can read the whole public surface there:
